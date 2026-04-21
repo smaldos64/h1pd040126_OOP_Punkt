@@ -5,10 +5,24 @@ namespace Punkt
     internal class Program
     {
         static List<Punkt2D> punktList = new List<Punkt2D>();
+        // Key er en string (det brugeren taster)
+        // Value er en Action (selve funktionen der skal køres)
+        static Dictionary<char, Action> menuValg = new Dictionary<char, Action>();
 
         static void Main(string[] args)
         {
+            MakeDictionary();
             Menu1();
+        }
+
+        public static void MakeDictionary()
+        {
+            menuValg.Add('1', InsertPoint2D);
+            menuValg.Add('2', InsertPoint3D);
+            menuValg.Add('3', AddAllPoints2D);
+            menuValg.Add('4', AddAllPoints3D);
+            menuValg.Add('5', PrintPoints);
+            menuValg.Add('6', () => Console.WriteLine("Programmet afsluttes..."));
         }
 
         public static void Menu1()
@@ -26,30 +40,36 @@ namespace Punkt
                 Console.WriteLine("5 : Udskriv alle punkter");
                 Console.WriteLine("6 : Afslut Program");
                 Console.Write("Indtast dit valg : ");
-                valg = Console.ReadKey().KeyChar;
+                valg = Console.ReadKey(true).KeyChar;
                 Console.WriteLine("");
 
-                switch (valg)
+                //switch (valg)
+                //{
+                //    case '1':
+                //        InsertPoint2D();
+                //        break;
+                //    case '2':
+                //        InsertPoint3D();
+                //        break;
+                //    case '3':
+                //        AddAllPoints2D();
+                //        break;
+                //    case '4':
+                //        AddAllPoints3D();
+                //        break;
+                //    case '5':
+                //        PrintPoints();
+                //        break;
+                //    case '6':
+                //        Console.WriteLine("");
+                //        Console.WriteLine("Programmet afsluttes...");
+                //        break;
+                //}
+                // Tjek om input findes i vores Dictionary
+                if (menuValg.ContainsKey(valg))
                 {
-                    case '1':
-                        InsertPoint2D();
-                        break;
-                    case '2':
-                        InsertPoint3D();
-                        break;
-                    case '3':
-                        AddAllPoints2D();
-                        break;
-                    case '4':
-                        AddAllPoints3D();
-                        break;
-                    case '5':
-                        PrintPoints();
-                        break;
-                    case '6':
-                        Console.WriteLine("");
-                        Console.WriteLine("Programmet afsluttes...");
-                        break;
+                    // Kør funktionen tilknyttet den pågældende key
+                    menuValg[valg].Invoke();
                 }
             } while (valg >= '1' && valg <= '5');
         }

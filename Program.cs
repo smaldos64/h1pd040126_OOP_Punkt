@@ -2,6 +2,12 @@
 
 namespace Punkt
 {
+    public enum PunktDimensioner
+    {
+        ToDimensionel,
+        TreDimensionel
+    }
+
     internal class Program
     {
         static List<Punkt2D> punktList = new List<Punkt2D>();
@@ -74,30 +80,108 @@ namespace Punkt
             } while (valg >= '1' && valg <= '5');
         }
 
+        public static void InsertPoint(PunktDimensioner dimension = PunktDimensioner.ToDimensionel)
+        {
+            bool inputOK = false;
+
+            while (!inputOK)
+            {
+                try
+                {
+                    Console.WriteLine("");
+                    if (PunktDimensioner.TreDimensionel == dimension)
+                    {
+                        Console.WriteLine("Indsæt 3-dimensionel punkt");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Indsæt 2-dimensionel punkt");
+                    }
+                    Console.WriteLine("");
+                    Console.Write("Indtast x koordinat : ");
+                    double x = Convert.ToDouble(Console.ReadLine());
+                    Console.Write("Indtast y koordinat : ");
+                    double y = Convert.ToDouble(Console.ReadLine());
+
+                    if (PunktDimensioner.TreDimensionel == dimension)
+                    {
+                        Console.Write("Indtast z koordinat : ");
+                        double z = Convert.ToDouble(Console.ReadLine());
+                        Punkt3D p3d = new Punkt3D(x, y, z);
+                        punktList.Add(p3d);
+                    }
+                    else
+                    {
+                        Punkt2D p2d = new Punkt2D(x, y);
+                        punktList.Add(p2d);
+                    }
+                    inputOK = true;
+                }
+                catch (FormatException ex)
+                {
+                    Console.WriteLine("Du skal indtaste et tal. Prøv igen...");
+                }
+                catch (ArgumentOutOfRangeException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                finally
+                {
+                    Console.Write("Tryk på en tast for at fortsætte...");
+                    Console.ReadKey();
+                }
+            }
+        }
+
         public static void InsertPoint2D()
         {
-            Console.WriteLine("Indsætte 2-dimensionel punkt");
-            Console.WriteLine("");
-            Console.Write("Indtast x koordinat : ");
-            double x = Convert.ToDouble(Console.ReadLine());
-            Console.Write("Indtast y koordinat : ");
-            double y = Convert.ToDouble(Console.ReadLine());
-            Punkt2D p2d = new Punkt2D(x, y);
-            punktList.Add(p2d);
+            InsertPoint();
+            //bool inputOK = false;
+
+            //while (!inputOK)
+            //{
+            //    try
+            //    {
+            //        Console.WriteLine("");
+            //        Console.WriteLine("Indsæt 2-dimensionel punkt");
+            //        Console.WriteLine("");
+            //        Console.Write("Indtast x koordinat : ");
+            //        double x = Convert.ToDouble(Console.ReadLine());
+            //        Console.Write("Indtast y koordinat : ");
+            //        double y = Convert.ToDouble(Console.ReadLine());
+            //        Punkt2D p2d = new Punkt2D(x, y);
+            //        punktList.Add(p2d);
+            //        inputOK = true;
+            //    }
+            //    catch (FormatException ex)
+            //    {
+            //        Console.WriteLine("Du skal indtaste et tal. Prøv igen...");
+            //    }
+            //    catch (ArgumentOutOfRangeException ex)
+            //    {
+            //        Console.WriteLine(ex.Message);
+            //    }
+            //    finally
+            //    {
+            //        Console.Write("Tryk på en tast for at fortsætte...");
+            //        Console.ReadKey();
+            //    }
+            //}
         }
 
         public static void InsertPoint3D()
         {
-            Console.WriteLine("Indsætte 3-dimensionel punkt");
-            Console.WriteLine("");
-            Console.Write("Indtast x koordinat : ");
-            double x = Convert.ToDouble(Console.ReadLine());
-            Console.Write("Indtast y koordinat : ");
-            double y = Convert.ToDouble(Console.ReadLine());
-            Console.Write("Indtast z koordinat : ");
-            double z = Convert.ToDouble(Console.ReadLine());
-            Punkt3D p3d = new Punkt3D(x, y, z);
-            punktList.Add(p3d);
+            InsertPoint(PunktDimensioner.TreDimensionel);
+            //Console.WriteLine("Indsætte 3-dimensionel punkt");
+            //Console.WriteLine("");
+            //Console.Write("Indtast x koordinat : ");
+            //double x = Convert.ToDouble(Console.ReadLine());
+            //Console.Write("Indtast y koordinat : ");
+            //double y = Convert.ToDouble(Console.ReadLine());
+            //Console.Write("Indtast z koordinat : ");
+            //double z = Convert.ToDouble(Console.ReadLine());
+            //Punkt3D p3d = new Punkt3D(x, y, z);
+            //punktList.Add(p3d);
         }
 
         public static void PrintPoints()
@@ -158,7 +242,7 @@ namespace Punkt
             }
             Console.WriteLine($"Summen af alle 3-dimensionelle punkter er");
             Console.WriteLine($"{sum}");
-            Console.WriteLine($"Antal 2-dimensionelle punkter : {count} ");
+            Console.WriteLine($"Antal 3-dimensionelle punkter : {count} ");
             Console.WriteLine("");
             Console.WriteLine("Tryk på en tast for at fortsætte...");
             Console.ReadKey();

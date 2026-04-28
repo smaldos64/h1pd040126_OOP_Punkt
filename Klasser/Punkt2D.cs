@@ -14,7 +14,17 @@ namespace Punkt.Klasser
         public double X
         {
             get { return x; }
-            set { x = value; }
+            set 
+            { 
+                if (value < 0)
+                {
+                    throw new ArgumentOutOfRangeException("X koordinaten må ikke være negativ !!!");
+                }
+                else
+                {
+                    x = value;
+                }
+            }
         }
 
         public double Y
@@ -24,8 +34,8 @@ namespace Punkt.Klasser
         }
         public Punkt2D(double x, double y)
         {
-            this.x = x;
-            this.y = y; 
+            this.X = x;
+            this.Y = y; 
         }
 
         // I metoden herunder laves der operator overload (samme princip som med 

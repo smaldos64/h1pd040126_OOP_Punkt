@@ -17,7 +17,7 @@ namespace Punkt.Klasser
         }
         public Punkt3D(double x, double y, double z) : base(x, y)
         {
-            this.z = z;
+            this.Z = z;
         }
 
         // I metoden herunder laves der operator overload (samme princip som med 
